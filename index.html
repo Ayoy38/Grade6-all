@@ -80,6 +80,30 @@ canvas{display:block;border-radius:30px}
 #toast{left:50%;bottom:90px;transform:translateX(-50%);z-index:50;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
 #toast.on{opacity:1}
 #full{position:fixed;right:8px;bottom:8px;width:46px;height:46px;border-radius:12px;background:#ffffffcc;font-size:26px;z-index:60}
+
+/* v2 home */
+.big{position:absolute;display:flex;align-items:center;gap:24px;border:6px solid #fff;border-radius:999px;color:#fff;font-weight:700;padding:0 26px;transition:transform .15s}
+.big:active{transform:scale(.95) translateY(8px)}
+.big .ic{flex:0 0 auto;width:112px;height:112px;border-radius:50%;background:#ffffffe8;display:flex;align-items:center;justify-content:center;font-size:66px;overflow:hidden}
+.big .go{margin-left:auto;width:80px;height:80px;border-radius:50%;background:linear-gradient(#ffdc55,#ffab14);border:4px solid #fff;display:flex;align-items:center;justify-content:center;font-size:34px}
+.chap{position:absolute;left:24px;width:262px;height:60px;border-radius:999px;background:#fff;border:3px solid #cdb9ff;box-shadow:0 5px 0 #b9a6ee;font-size:29px;font-weight:600;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.bubble{position:absolute;border-radius:50%;border:3px solid #fff;background:#ffffff55;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-190px);opacity:0}}
+.grain{position:absolute;border-radius:4px;background:#fff;box-shadow:0 0 0 2px #c9d3ee;z-index:4}
+.glint{position:absolute;font-size:80px;color:#fff;text-shadow:0 0 18px #ffd400,0 0 34px #ffd400;z-index:8;pointer-events:none}
+.word{position:absolute;font-size:64px;font-weight:700;color:#fff;-webkit-text-stroke:10px #35167a;paint-order:stroke fill;z-index:9;white-space:nowrap}
+.res2{width:250px;height:76px;border-radius:22px;background:#f1ebff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700}
+
+/* science key */
+.flip{position:absolute;border-radius:34px;border:6px solid #fff;padding:20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:31px;line-height:1.28;box-shadow:0 10px 0 #b9a6ee,0 18px 28px #3a1b7a33;background:#fff}
+.flip .h{font-size:24px;margin-bottom:10px;opacity:.75}
+.flip.open{background:linear-gradient(#e2ffee,#c4f7da);box-shadow:0 10px 0 #2fbf71,0 18px 28px #3a1b7a33;animation:flipin .45s}
+@keyframes flipin{from{transform:rotateY(90deg)}}
+.rule{display:grid;grid-template-columns:600px 70px 1fr;align-items:center;gap:8px;width:100%;margin-bottom:8px;font-size:30px;font-weight:600;text-align:left}
+.rule span{background:#fff0bd;border-radius:22px;padding:8px 24px;line-height:1.15}
+.rule b{font-size:36px;text-align:center;color:var(--purple)}
+.rule em{font-style:normal;background:#fff;border:4px dashed #b69cf5;border-radius:22px;padding:4px 24px;line-height:1.15;color:#b69cf5}
+.rule.open em{background:#d8ffe8;border:4px solid var(--green);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -109,11 +133,21 @@ function mood(m){const e=$('#ein');if(!e)return;e.src=`einstein_${m}.webp`;e.cla
 function say(html){const s=$('#say');s.innerHTML=html;s.classList.remove('pop');void s.offsetWidth;s.classList.add('pop');}
 
 /* ---------- HOME ---------- */
-const HOT=[[408,378,620,142,()=>open_('l1')],[392,532,642,146,()=>open_('l2')],[378,742,366,146,()=>toast('Science Key 🔑 is coming soon!')],
- [782,750,366,138,()=>open_('en')],[1178,736,374,154,()=>open_('ge')],[18,772,298,90,()=>toast('You are in Chapter 10 🧪')]];
-for(let i=0;i<9;i++)HOT.push([33,142+i*69.5,260,64,()=>toast(`Chapter ${i+1} 🔒 coming soon`)]);
-function home(){clearAll();stage.innerHTML='<img src="home.jpg" style="width:100%;height:100%" alt="Chapter 10 menu">';
- HOT.forEach(h=>{const b=add(stage,`<button class="abs" style="left:${h[0]}px;top:${h[1]}px;width:${h[2]}px;height:${h[3]}px;border-radius:60px"></button>`);b.onclick=()=>{pop();h[4]()};});}
+function home(){clearAll();stage.innerHTML='';
+ add(stage,'<div class="abs" style="left:0;top:0;width:312px;height:941px;background:#e9e4ffe6;border-right:5px solid #fff"></div>');
+ add(stage,'<div class="abs" style="left:20px;top:22px;width:270px;text-align:center;background:#fff;border-radius:34px;padding:10px;box-shadow:0 7px 0 #b9a6ee;font-weight:700"><div style="font-size:28px;color:#7b3fe4">🧪 Grade 6</div><div style="font-size:48px;line-height:1.05">Science</div></div>');
+ for(let i=0;i<10;i++){const on=i==9,b=add(stage,`<button class="chap" style="top:${162+i*75}px;${on?'background:linear-gradient(#ffdc55,#ffb01f);border-color:#fff;box-shadow:0 6px 0 #c17d00':''}"><span>Chapter ${i+1}</span><span>${on?'▶':'🔒'}</span></button>`);b.onclick=()=>{pop();toast(on?'You are in Chapter 10 🧪':`Chapter ${i+1} is coming soon 🔒`)};}
+ add(stage,'<div class="abs pop" style="left:370px;top:30px;width:720px;text-align:center"><span style="display:inline-block;background:linear-gradient(#8d4ff0,#4f1fb8);color:#fff;font-size:76px;font-weight:700;padding:0 54px;border-radius:999px;border:6px solid #ffd257;box-shadow:0 10px 24px #3a1b7a66">Chapter <span style="color:#ffd13b">10</span></span><div style="margin-top:-6px;background:#fff6dd;border-radius:30px;border:5px solid #f0cf8e;padding:18px;font-size:46px;font-weight:700;line-height:1.15;box-shadow:0 12px 26px #3a1b7a44">Reaction Between<br>Solutions and Metals</div></div>');
+ const btn=(st,ic,label,f,delay,arrow=true)=>{const b=add(stage,`<button class="big pop" style="${st};animation-delay:${delay}s"><span class="ic">${ic}</span><span>${label}</span>${arrow?'<span class="go">▶</span>':''}</button>`);b.onclick=()=>{yes();later(f,180)};};
+ btn('left:400px;top:330px;width:660px;height:160px;font-size:58px;background:linear-gradient(#5ccbff,#1682dc);box-shadow:0 12px 0 #0d5a9e,0 22px 30px #14306a55','🫧','Lesson 10.1',()=>open_('l1'),.1);
+ btn('left:400px;top:520px;width:660px;height:160px;font-size:58px;background:linear-gradient(#b57bff,#7a2fe0);box-shadow:0 12px 0 #521ca0,0 22px 30px #3a1b7a55',img('white_powder','width:100px'),'Lesson 10.2',()=>open_('l2'),.18);
+ const small=(x,c1,c2,c3)=>`left:${x}px;top:728px;width:400px;height:156px;font-size:40px;line-height:1.05;text-align:left;background:linear-gradient(${c1},${c2});box-shadow:0 11px 0 ${c3},0 20px 28px #3a1b7a44`;
+ btn(small(362,'#ffd64a','#f79c0c','#b36c00'),'🔑','Science<br>Key',()=>open_('key'),.26,false);
+ btn(small(806,'#5fe09a','#1d9e58','#146c3c'),'🌱','Enrichment',()=>open_('en'),.32,false);
+ btn(small(1250,'#ff8cc0','#e43a85','#9c1f58'),'📝','General<br>Exercise',()=>open_('ge'),.38,false);
+ add(stage,`<div class="abs float" style="left:1085px;top:130px">${img('einstein_happy','height:540px;filter:drop-shadow(0 14px 18px #2a125c66)')}</div>`);
+ for(let i=0;i<12;i++){const d=12+Math.random()*22;add(stage,`<i class="bubble" style="left:${1090+Math.random()*520}px;top:${600+Math.random()*90}px;width:${d}px;height:${d}px;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*2}s"></i>`);}
+}
 
 /* ---------- SHELL ---------- */
 let cur=null,idx=0;
@@ -221,16 +255,34 @@ const GENERAL=[
  rv('Define','What is meant by Metals?','They are shiny, very strong materials, and most of them are solid.')];
 
 /* ---------- LESSON 10.1 ---------- */
+const mv=(el,frames,ms,o={})=>el.animate(frames,Object.assign({duration:ms,fill:'forwards',easing:'ease-in-out'},o));
+function splash(){[0,1,2,3].forEach(i=>tone(300+Math.random()*500,.1,i*.04,'triangle'));}
 function sLab(c){add(c,einst('confident'));
- add(c,'<div id="say" class="abs say" style="left:450px;top:125px;width:1120px">“Today, I’m going to make everything disappear!”<small>Tap a material to drop it in water</small></div>');
- add(c,`<div class="abs" style="left:820px;top:360px;width:360px;height:330px;border:7px solid #9fc4e8;border-top:0;border-radius:10px 10px 50px 50px;background:#ffffff55;overflow:hidden"><div style="position:absolute;bottom:0;left:0;right:0;height:240px;background:#8fd5ff99"></div><div id="in" style="position:absolute;left:100px;bottom:14px;width:150px;height:140px"></div></div>`);
- const M=[['Sugar',true,'<div style="width:110px;height:100px;margin:20px auto;border-radius:18px;background:linear-gradient(135deg,#fff,#dfe3f5);box-shadow:inset -10px -10px 0 #cfd4ea"></div>'],['Salt',true,img('salt','width:150px;margin-top:30px')],['Iron',false,img('iron_nail','height:130px')],['Aluminum',false,img('aluminum_piece','width:130px')]];
+ add(c,'<div id="say" class="abs say" style="left:450px;top:122px;width:1130px">“Today, I’m going to make everything disappear!”<small>Tap a material to drop it in the water</small></div>');
+ const bk=add(c,'<div class="abs" style="left:760px;top:320px;width:470px;height:390px;border:8px solid #cfe6ff;border-top:0;border-radius:12px 12px 70px 70px;background:#ffffff44;overflow:hidden;box-shadow:0 18px 30px #2a125c44"></div>');
+ const water=add(bk,'<div style="position:absolute;left:0;right:0;bottom:0;height:290px;background:linear-gradient(#a9e2ffcc,#4fb4f2cc);border-top:6px solid #e4f6ff;transition:background 2.5s"></div>');
+ const spoon=add(c,img('iron_spoon','position:absolute;left:1010px;top:235px;height:250px;z-index:6;opacity:0'));
+ const M=[['Sugar',true,110],['Salt',true,110],['Iron',false,170],['Aluminum',false,160]];
+ const pic=(n,h)=>n=='Sugar'?`<div style="width:${h}px;height:${h*.85}px;border-radius:18px;background:linear-gradient(135deg,#fff,#dde2f6);box-shadow:inset -12px -12px 0 #c5cbe8,0 0 0 3px #aab2d8"></div>`:n=='Salt'?img('salt',`width:${h*1.6}px`):img(n=='Iron'?'iron_nail':'aluminum_piece',`height:${h}px`);
  const seen=new Set();let busy=false;
- M.forEach((m,i)=>{const b=add(c,`<button class="abs choice" style="left:${520+i*265}px;top:720px;width:230px;height:120px;text-align:center;padding:4px"><div style="height:66px;zoom:.42">${m[2]}</div><div style="font-size:30px">${m[0]}</div></button>`);
-  b.onclick=()=>{if(busy)return;busy=true;pop();const e=$('#in');e.innerHTML=`<div class="pop" style="transition:opacity 1.8s,transform 1.8s;text-align:center">${m[2]}</div>`;mood('confident');
-   later(()=>{if(m[1]){e.firstChild.style.opacity=0;e.firstChild.style.transform='scale(.2)';later(()=>{mood('happy');yes();say(`“Ha ha! The ${m[0].toLowerCase()} disappeared!”`);end()},1800)}
-     else{e.firstChild.classList.add('wig');mood('frustrated');no();say(`“Oh no! The ${m[0].toLowerCase()} is still here!”`);end()}},800);
-   function end(){busy=false;seen.add(i);b.classList.add(m[1]?'right':'wrong');if(seen.size==4){busy=true;later(()=>{mood('idea');yes();say('“Wait! I remember something!”<small>Press Next 👉</small>')},2200);later(()=>busy=false,2300);}}};});}
+ M.forEach((m,i)=>{const b=add(c,`<button class="abs choice" style="left:${500+i*242}px;top:728px;width:226px;height:128px;text-align:center;padding:6px"><div style="height:72px;display:flex;justify-content:center;align-items:center">${pic(m[0],60)}</div><div style="font-size:30px">${m[0]}</div></button>`);
+  b.onclick=()=>{if(busy)return;busy=true;pop();mood('confident');$$('.item,.grain,.word',c).forEach(x=>x.remove());water.style.background='linear-gradient(#a9e2ffcc,#4fb4f2cc)';say(`In goes the ${m[0].toLowerCase()}…`);
+   const it=add(c,`<div class="item abs" style="left:${995-m[2]/2}px;top:240px;z-index:4">${pic(m[0],m[2])}</div>`);
+   mv(it,[{transform:'translateY(0)'},{transform:`translateY(${m[1]?300:440-m[2]})`.replace(/\)$/,'px)')}],800,{easing:'cubic-bezier(.5,0,1,.7)'});
+   later(splash,450);
+   later(()=>{spoon.style.opacity=1;mv(spoon,[0,1,2,3,4,5,6,7,8].map(k=>({transform:`translateX(${k%2?-190:10}px) rotate(${k%2?-22:18}deg)`,offset:k/8})),3000);
+     if(m[1]){const r=it.getBoundingClientRect(),S=stage.getBoundingClientRect(),z=S.width/1672,x=(r.left-S.left)/z,y=(r.top-S.top)/z,w=r.width/z,h=r.height/z;
+       mv(it,[{opacity:1},{opacity:0}],900);
+       for(let k=0;k<70;k++){const g=add(c,`<i class="grain" style="left:${x+Math.random()*w}px;top:${y+Math.random()*h}px;width:${8+Math.random()*9}px;height:${8+Math.random()*9}px"></i>`),dx=()=>780+Math.random()*420-g.offsetLeft,dy=()=>450+Math.random()*230-g.offsetTop;
+        mv(g,[{opacity:1,transform:'none'},{opacity:1,transform:`translate(${dx()}px,${dy()}px) rotate(200deg)`},{opacity:.8,transform:`translate(${dx()}px,${dy()}px) rotate(400deg)`},{opacity:0,transform:`translate(${dx()}px,${dy()}px) scale(.2)`}],2700+Math.random()*500);}
+       later(()=>water.style.background=m[0]=='Sugar'?'linear-gradient(#cdeeffcc,#6cc3f5cc)':'linear-gradient(#b8ecf7cc,#57bfe6cc)',1500);}
+     else{mv(it,[0,1,2,3,4,5,6].map(k=>({transform:`translate(${k%2?-45:k?35:0}px,${440-m[2]}px) rotate(${k%2?-14:k?10:0}deg)`})),3000);[200,900,1600,2300].forEach(t=>later(()=>tone(1500,.09,0,'square'),t));}
+   },850);
+   later(()=>{spoon.style.opacity=0;
+     if(m[1]){mood('happy');yes();add(c,'<div class="word pop" style="left:850px;top:520px">DISAPPEARED! ✨</div>');say(`“Ha ha! The ${m[0].toLowerCase()} disappeared!”`);}
+     else{mood('frustrated');no();add(c,'<div class="word pop" style="left:865px;top:440px">STILL HERE! 😤</div>');say(`“Oh no! The ${m[0].toLowerCase()} is still here!”`);}
+     busy=false;seen.add(i);b.classList.add(m[1]?'right':'wrong');
+     if(seen.size==4)later(()=>{if(busy)return;mood('idea');yes();say('“Wait! I remember something!”<small>Press Next 👉</small>')},2400);},4300);};});}
 let vote=null;
 function sClip(c){add(c,'<div class="abs panel" style="left:60px;top:125px;width:990px;height:690px;padding:14px"><video src="spoon.mp4" controls playsinline preload="auto"></video></div>');
  add(c,'<div id="say" class="abs say" style="left:1100px;top:125px;width:520px">Where did the spoon go?<small>Watch, then vote!</small></div>');
@@ -238,25 +290,51 @@ function sClip(c){add(c,'<div class="abs panel" style="left:60px;top:125px;width
   b.onclick=()=>{vote=t;pop();$$('.choice',c).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');say('Let’s investigate!<small>We will check your answer at the end of Lesson 10.2</small>')};});
  add(c,'<div class="abs tag" style="left:1110px;top:730px;width:500px;text-align:center;background:#fff1bf">⚠️ Never mix liquids at home!</div>');}
 function sDetect(c){
- const O=[['iron_nail','Iron nail',[1,1,1],1],['aluminum_piece','Aluminum',[1,1,1],1],['gold_ring','Gold ring',[1,1,1],1],['iron_spoon','Iron spoon',[1,1,1],1],['wooden_cube','Wood',[0,1,1],0],['sponge','Sponge',[0,0,1],0],['rubber_ball','Rubber ball',[0,1,1],0],['paper','Paper',[0,0,1],0],['cotton','Cotton',[0,0,1],0]];
- const order=[4,0,5,1,7,2,6,3,8];
- add(c,'<div class="abs panel" style="left:40px;top:120px;width:560px;height:720px"></div>');
- add(c,'<div id="say" class="abs say" style="left:630px;top:118px;width:1000px;padding:12px 26px;font-size:34px">Find the metals for the scientist!<small>Tap an object, then test it</small></div>');
- add(c,'<div class="abs panel" style="left:630px;top:265px;width:520px;height:345px;display:flex;align-items:center;justify-content:center" id="zoom"><span style="font-size:120px">🔍</span></div>');
- add(c,`<div class="abs panel" style="left:1170px;top:265px;width:462px;height:575px;padding:20px;text-align:center"><div style="font-size:36px;font-weight:700;margin-bottom:8px">🪪 Metal Detector Card</div>
-  ${[['✨ Shiny?','reflects light'],['💪 Strong?','does not break easily'],['🧱 Solid?','keeps its shape']].map((p,i)=>`<div style="display:flex;align-items:center;gap:12px;margin:14px 0"><button class="btn sm blue test" data-i="${i}" style="width:240px;font-size:30px" disabled>${p[0]}</button><div class="mark" style="font-size:44px;font-weight:700;width:150px">—</div></div><div style="font-size:24px;text-align:left;margin:-6px 0 0 20px;color:#6a54a8">${p[1]}</div>`).join('')}
-  <div style="display:flex;gap:14px;justify-content:center;margin-top:30px"><button class="btn sm green" id="m1" disabled>📦 Metal</button><button class="btn sm pink" id="m0" disabled>✘ Not metal</button></div></div>`);
- add(c,`<div class="abs" style="left:720px;top:630px;width:330px;text-align:center">${img('empty_box','width:250px')}<div><span class="tag">Metals box: <b id="cnt">0</b> / 4</span></div></div>`);
- let sel=null,got=new Set(),done=0,n=0;
- const marks=()=>$$('.mark',c),ctl=v=>$$('.test,#m1,#m0',c).forEach(b=>b.disabled=!v);
- order.forEach((k,pos)=>{const o=O[k],b=add(c,`<button class="abs choice" style="left:${58+pos%3*178}px;top:${138+Math.floor(pos/3)*232}px;width:166px;height:218px;text-align:center;padding:6px">${img(o[0],'width:130px;height:130px;object-fit:contain')}<div style="font-size:24px;margin-top:6px">${o[1]}</div></button>`);
-  b.onclick=()=>{if(got.has(k))return;pop();sel={o,k,b};got.size;$$('.choice',c).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
-   $('#zoom').innerHTML=img(o[0],'width:270px;height:270px;object-fit:contain','pop');marks().forEach(m=>m.textContent='—');ctl(true);say(o[1]+'<small>Press the three test buttons</small>')};});
- $$('.test',c).forEach(t=>t.onclick=()=>{const i=+t.dataset.i,e=$('#zoom img');e.className='';void e.offsetWidth;e.className=['shine','press','wig'][i];tone([1300,200,600][i],.3);
-   const v=sel.o[2][i];later(()=>marks()[i].innerHTML=v?'<span style="color:var(--green)">✔ YES</span>':'<span style="color:var(--red)">✘ NO</span>',600);});
- const judge=m=>{if(!sel)return;if(m!==sel.o[3]){no();say('Test it again and think!<small>Look at all the properties</small>');return;}
-   yes();got.add(sel.k);sel.b.style.opacity=.35;sel.b.classList.remove('sel');ctl(false);if(m)$('#cnt').textContent=++done;say(m?`✔ ${sel.o[1]} goes into the box!`:`✔ Right, ${sel.o[1].toLowerCase()} is not a metal.`);sel=null;
-   if(done==4){const d=add(c,`<div class="abs panel pop" style="left:330px;top:250px;width:1010px;padding:36px;text-align:center;z-index:12"><div style="font-size:52px;font-weight:700">🏅 Metals</div><div style="font-size:44px;line-height:1.4;margin:16px 0">They are <b style="color:var(--purple)">shiny</b>, <b style="color:var(--purple)">very strong</b> materials, and most of them are <b style="color:var(--purple)">solid</b>.</div><div style="display:flex;justify-content:center;gap:40px">${['iron_nail','aluminum_piece','gold_ring','iron_spoon'].map(x=>img(x,'height:120px')).join('')}</div><button class="btn sm" style="margin-top:22px">OK</button></div>`);$('button',d).onclick=()=>d.remove();}};
+ /* name, image, metal, strength result: how it reacts to the hammer */
+ const O=[['Wood','wooden_cube',0,'CRACK!'],['Iron nail','iron_nail',1],['Sponge','sponge',0,'SQUASH!'],['Aluminum','aluminum_piece',1],['Paper','paper',0,'CRUMPLE!'],['Gold ring','gold_ring',1],['Rubber ball','rubber_ball',0,'SQUISH!'],['Iron spoon','iron_spoon',1],['Cotton','cotton',0,'FLAT!']];
+ add(c,'<div id="say" class="abs say" style="left:200px;top:115px;width:1270px;padding:12px;font-size:36px">Find the metals for the scientist!<small>Choose an object from the shelf</small></div>');
+ const st=add(c,'<div class="abs panel" style="left:60px;top:252px;width:900px;height:430px;overflow:hidden;background:linear-gradient(#2d1a66,#5a3fae)"></div>');
+ add(st,'<div style="position:absolute;left:230px;bottom:22px;width:430px;height:60px;border-radius:50%;background:#cbbcff;box-shadow:0 14px 0 #8d73d8"></div>');
+ const card=add(c,`<div class="abs panel" style="left:990px;top:252px;width:622px;height:430px;padding:18px">
+  ${[['🔦 Light test','Shiny?'],['🔨 Hammer test','Very strong?'],['✋ Shape test','Solid?']].map((t,i)=>`<div style="display:flex;align-items:center;gap:16px;margin:4px 0"><button class="btn blue sm test" style="width:320px;height:80px" disabled>${t[0]}</button><div style="text-align:center"><div style="font-size:24px;color:#6a54a8">${t[1]}</div><div class="res2">?</div></div></div>`).join('')}
+  <div style="display:flex;justify-content:center;gap:30px;margin-top:14px"><button class="btn green sm" id="m1" disabled>📦 It’s a metal</button><button class="btn pink sm" id="m0" disabled>✘ Not a metal</button></div></div>`);
+ const box=add(c,`<div class="abs" style="left:80px;top:525px;text-align:center;z-index:4">${img('empty_box','width:150px')}<div><span class="tag">Metals: <b id="cnt">0</b> / 4</span></div></div>`);
+ let sel=null,obj=null,busy=false,done=0,tried=new Set();
+ const res=$$('.res2',card),tests=$$('.test',card),verdict=v=>$$('#m1,#m0',c).forEach(b=>b.disabled=!v);
+ const shelf=O.map((o,i)=>{const b=add(c,`<button class="abs choice" style="left:${60+i*147}px;top:705px;width:138px;height:150px;text-align:center;padding:4px;z-index:3">${img(o[1],'width:100px;height:100px;object-fit:contain')}<div style="font-size:21px">${o[0]}</div></button>`);
+  b.onclick=()=>{if(busy||b.disabled)return;pop();sel={o,b};tried=new Set();shelf.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+   $$('.obj,.glint,.fx',st).forEach(x=>x.remove());obj=add(st,`<div class="obj pop" style="position:absolute;left:295px;top:100px;width:300px;height:280px">${img(o[1],'width:100%;height:100%;object-fit:contain')}</div>`);
+   res.forEach(r=>{r.textContent='?';r.style.background=''});tests.forEach(t=>t.disabled=false);verdict(false);say(o[0]+'<small>Do the three tests</small>');};return b;});
+ function result(i,good,yesT,noT){res[i].textContent=good?'✔ '+yesT:'✘ '+noT;res[i].style.background=good?'#c9fadd':'#ffd6d4';res[i].classList.remove('pop');void res[i].offsetWidth;res[i].classList.add('pop');good?tone(880,.2):tone(200,.25,0,'triangle');tried.add(i);busy=false;if(tried.size==3){verdict(true);say('Metal or not? Decide! 🤔');}}
+ const fx=h=>add(st,h);
+ const run=[
+  ()=>{const m=sel.o[2];const beam=fx('<div class="fx" style="position:absolute;left:-40px;top:0;width:520px;height:150px;transform-origin:0 50%;transform:rotate(24deg);background:linear-gradient(90deg,#fff6a0ee,#fff6a022);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%)"></div>'),torch=fx('<div class="fx" style="position:absolute;left:14px;top:14px;font-size:80px">🔦</div>');
+    st.style.transition='filter .4s';
+    later(()=>{if(m){[[330,130],[500,190],[390,290],[540,110]].forEach((p,k)=>later(()=>{const g=fx(`<div class="glint" style="left:${p[0]}px;top:${p[1]}px">✦</div>`);mv(g,[{transform:'scale(0) rotate(0)'},{transform:'scale(1.5) rotate(90deg)'},{transform:'scale(.7) rotate(180deg)'}],900,{iterations:3});tone(1500+k*250,.12)},k*170));
+        [-30,0,30].forEach(a=>{const r=fx(`<div class="fx" style="position:absolute;left:520px;top:200px;width:360px;height:16px;transform-origin:0 50%;transform:rotate(${a-15}deg);background:linear-gradient(90deg,#fff,#ffe34d00);border-radius:9px"></div>`);mv(r,[{opacity:0},{opacity:1},{opacity:.4},{opacity:1}],1200);});
+        mv(obj,[{filter:'brightness(1)'},{filter:'brightness(1.45)'},{filter:'brightness(1.15)'}],1200);}
+      else mv(obj,[{filter:'none'},{filter:'saturate(.55) brightness(.8)'}],700);},450);
+    later(()=>{beam.remove();torch.remove();$$('.glint,.fx',st).forEach(x=>x.remove());result(0,m,'Shiny','Dull')},2600);},
+  ()=>{const m=sel.o[2];const h=fx('<div class="fx" style="position:absolute;left:470px;top:-20px;font-size:190px;transform-origin:85% 85%;z-index:7">🔨</div>');
+    mv(h,[{transform:'rotate(40deg)'},{transform:'rotate(70deg)',offset:.45},{transform:'rotate(-55deg) translateY(30px)'}],700,{easing:'ease-in'});
+    later(()=>{const w=fx(`<div class="word fx pop" style="left:60px;top:40px">${m?'CLANG! 💥':sel.o[3]}</div>`);
+      if(m){tone(1900,.6,0,'square');tone(2500,.5,.02);mv(h,[{transform:'rotate(-55deg) translateY(30px)'},{transform:'rotate(30deg)'}],500);mv(obj,[0,1,2,3,4,5].map(k=>({transform:`translateX(${k%2?8:k&&k<5?-8:0}px)`})),400);}
+      else{tone(120,.35,0,'sawtooth');obj.classList.remove('pop');obj.style.transformOrigin='50% 100%';
+        const n=sel.o[0];
+        if(n=='Wood'){const src=obj.innerHTML;obj.style.clipPath='polygon(0 0,52% 0,40% 40%,58% 65%,46% 100%,0 100%)';const half=fx(`<div class="obj" style="position:absolute;left:295px;top:100px;width:300px;height:280px;clip-path:polygon(52% 0,100% 0,100% 100%,46% 100%,58% 65%,40% 40%)">${src}</div>`);mv(obj,[{transform:'none'},{transform:'translateX(-55px) rotate(-14deg)'}],400);mv(half,[{transform:'none'},{transform:'translateX(65px) rotate(17deg)'}],400);}
+        else mv(obj,[{transform:'none'},{transform:n=='Paper'?'scale(.55,.4) rotate(18deg)':'scale(1.4,.32)'}],350);}
+    },640);
+    later(()=>{h.remove();$$('.word',st).forEach(x=>x.remove());result(1,m,'Strong','Weak')},2300);},
+  ()=>{const h=fx('<div class="fx" style="position:absolute;left:400px;top:-10px;font-size:110px;z-index:7">✋</div>');mv(h,[{transform:'translate(-230px,120px)'},{transform:'translate(230px,120px)'},{transform:'translate(-90px,120px)'}],1400);
+    later(()=>fx('<div class="word fx pop" style="left:40px;top:40px">Keeps its shape</div>'),700);
+    later(()=>{h.remove();$$('.word',st).forEach(x=>x.remove());result(2,1,'Solid','')},1800);}];
+ tests.forEach((t,i)=>t.onclick=()=>{if(busy||!sel)return;busy=true;t.disabled=true;pop();
+   $$('.obj',st).forEach((x,k)=>{if(k)x.remove()});obj.style.clipPath='';obj.style.filter='';obj.getAnimations().forEach(a=>a.cancel());obj.classList.remove('pop');run[i]();});
+ function judge(m){if(!sel||busy)return;if(m!=sel.o[2]){no();say('Look at the results again!<small>Metals are shiny and very strong</small>');return;}
+   yes();verdict(false);tests.forEach(t=>t.disabled=true);sel.b.disabled=true;sel.b.style.opacity=.3;sel.b.classList.remove('sel');
+   if(m){const fly=add(c,img(sel.o[1],'position:absolute;left:420px;top:380px;width:200px;height:190px;object-fit:contain;z-index:9'));mv(fly,[{transform:'none'},{transform:'translate(-120px,-160px) scale(1) rotate(180deg)'},{transform:'translate(-365px,120px) scale(.3) rotate(360deg)'}],1000);later(()=>{fly.remove();$('#cnt').textContent=++done;tone(300,.15);if(done==4)define();},1000);}
+   $$('.obj',st).forEach(x=>x.remove());say(m?`✔ ${sel.o[0]} goes into the metals box!`:`✔ Right, ${sel.o[0].toLowerCase()} is not a metal.`);sel=null;}
+ function define(){yes();const d=add(c,`<div class="abs panel pop" style="left:260px;top:230px;width:1150px;padding:40px;text-align:center;z-index:12"><div style="font-size:60px;font-weight:700">🏅 Metals</div><div style="font-size:48px;line-height:1.4;margin:16px 0">They are <b style="color:var(--purple)">shiny</b>, <b style="color:var(--purple)">very strong</b> materials, and most of them are <b style="color:var(--purple)">solid</b>.</div><div style="display:flex;justify-content:center;gap:50px">${['iron_nail','aluminum_piece','gold_ring','iron_spoon'].map(x=>img(x,'height:140px')).join('')}</div><button class="btn sm" style="margin-top:24px">OK</button></div>`);$('button',d).onclick=()=>d.remove();}
  $('#m1').onclick=()=>judge(1);$('#m0').onclick=()=>judge(0);}
 function experiment(c,acid){
  add(c,einst(acid?'thinking':'thinking','height:470px'));
@@ -375,7 +453,7 @@ function sReveal(c){
  b.onclick=()=>{b.remove();yes();mood('happy');
   add(c,`<div class="abs panel pop" style="left:640px;top:330px;width:980px;padding:28px 30px;z-index:6;text-align:center"><div style="font-size:64px;font-weight:700;color:var(--purple);line-height:1.15">NOTHING VANISHED.<br><span style="color:var(--pink)">CHEMISTRY HAPPENED.</span></div>
   <p style="font-size:36px;font-weight:600;margin:18px 0;line-height:1.35">When a metal reacts with an acid, it changes into a <b style="color:var(--red)">new substance</b> with <b style="color:var(--red)">different properties</b>.</p>
-  <p class="tag" style="background:#fff1bf;font-size:30px">Scientists call this a <b>chemical reaction</b></p>
+  <p class="tag" style="background:#fff1bf;font-size:30px">This is a <b>chemical reaction</b> (chemical change)</p>
   ${vote?`<p style="font-size:28px;margin-top:14px">Your first vote was: <b>${vote}</b></p>`:''}</div>`);
   say('The spoon did not vanish: the metal <b>reacted</b> and changed into a new substance!');};}
 
@@ -393,9 +471,93 @@ function eBlue(c){
  const b=add(c,'<button class="abs btn" style="left:1140px;top:520px">▶ Start</button>');
  b.onclick=()=>{b.disabled=true;$('#blue').style.background='#e8f6ff99';$('#cop').style.opacity=1;later(()=>{yes();say('The blue colour fades and reddish-brown <b>copper</b> appears.<small>A colour change and a new substance are also signs of a chemical reaction!</small>')},7200);};}
 
+/* ---------- SCIENCE KEY ---------- */
+function rules(c,title,list){add(c,`<div class="abs say" style="left:200px;top:115px;width:1270px;padding:10px;font-size:36px">${title}<small>Think first, then tap the line</small></div>`);
+ const p=add(c,'<div class="abs panel" style="left:110px;top:245px;width:1452px;padding:24px 28px 12px"></div>');
+ list.forEach(x=>{const b=add(p,`<button class="rule"><span>${x[0]}</span><b>➜</b><em>Tap to see</em></button>`);b.onclick=()=>{if(b.classList.contains('open'))return;b.classList.add('open','pop');$('em',b).innerHTML=x[1];tone(880,.15);};});
+ }
+function flips(c,title,sub,cards,cols=3,h=270){add(c,`<div class="abs say" style="left:200px;top:115px;width:1270px;padding:10px;font-size:36px">${title}<small>${sub}</small></div>`);
+ const w=(1552-(cols-1)*28)/cols;
+ cards.forEach((x,i)=>{const b=add(c,`<button class="flip" style="left:${60+(i%cols)*(w+28)}px;top:${255+Math.floor(i/cols)*(h+30)}px;width:${w}px;height:${h}px"></button>`);let o=false;
+  const show=()=>{b.innerHTML=`<div class="h">${o?x[3]||'✔ Write':x[2]||'❓ Question'}</div><div>${o?x[1]:x[0]}</div>`;b.classList.toggle('open',o);};show();b.onclick=()=>{o=!o;show();tone(o?880:500,.12);};});}
+const KEY=[
+ ['Key 1: Golden Words',c=>rules(c,'Lesson 10.1: If you see… write…',[
+  ['Properties of metals','Shiny, very strong, and most of them are <b>solid</b>'],
+  ['Metal + dilute hydrochloric acid','It <b>reacts</b> (dissolves) and <b>gas bubbles</b> appear'],
+  ['Metal + water','<b>No change</b> (no noticeable reaction)'],
+  ['Which metals react with the acid?','<b>Aluminum</b> and <b>iron</b> (not gold)'],
+  ['Which liquid changes some metals?','<b>Dilute hydrochloric acid</b>'],
+  ['Evidence that a gas is formed','<b>Bubbles</b>']])],
+ ['Key 2: Golden Words',c=>rules(c,'Lesson 10.2: If you see… write…',[
+  ['Evaporate the solution (aluminum + acid)','Water evaporates, a <b>white</b> solid powder remains'],
+  ['Appearance of the white solid','<b>Non-shiny</b>, unlike the metal'],
+  ['The metal after reacting with the acid','A <b>new substance</b> with <b>different properties</b>'],
+  ['White solid + dilute hydrochloric acid','<b>No reaction</b>, no gas bubbles'],
+  ['Chemical change','A <b>new substance</b> is formed'],
+  ['Evidence of a chemical reaction','<b>Gas bubbles</b> and a <b>new substance</b> with different properties']])],
+ ['Key 3: One Magic Answer',c=>{
+  add(c,'<div class="abs say" style="left:200px;top:115px;width:1270px;padding:12px;font-size:38px;background:#fff6c9">✨ Because it is a <b style="color:var(--red)">NEW SUBSTANCE</b> with <b style="color:var(--red)">DIFFERENT PROPERTIES</b><small>This one answer solves all these “Give reasons”. Tap each card to check</small></div>');
+  ['The white solid looks different from the aluminum.','No gas bubbles form when the white solid is put in the acid again.','The white solid does not react again with hydrochloric acid.','The properties of aluminum change after adding the acid.','Aluminum in hydrochloric acid is a chemical change.','A new solution is formed after the acid reacts with a metal.'].forEach((q,i)=>{
+   const b=add(c,`<button class="flip" style="left:${60+(i%3)*527}px;top:${310+Math.floor(i/3)*260}px;width:498px;height:230px">${q}</button>`);let o=false;
+   b.onclick=()=>{o=!o;b.classList.toggle('open',o);b.innerHTML=o?'<div style="font-size:34px">Because it is a <b>new substance</b> with <b>different properties</b> ✨</div>':q;tone(o?880:500,.12);};});}],
+ ['Key 4: Give Reasons',c=>flips(c,'Other “Give reasons”','Say your answer, then flip the card',[
+  ['Gas bubbles appear when the acid is poured on aluminum or iron.','Because the metal <b>reacts</b> with the acid and a gas is produced.'],
+  ['Aluminum and iron dissolve in dilute hydrochloric acid.','Because the acid has properties that make it <b>react</b> with them.'],
+  ['No noticeable reaction when aluminum or iron is put in water.','Because these metals <b>do not react with water</b>.'],
+  ['We use iron, aluminum and gold a lot in daily life.','Because they are <b>shiny</b>, <b>very strong</b> and mostly <b>solid</b>.'],
+  ['Do not touch hot tools directly after heating.','To <b>avoid burns</b>.'],
+  ['Reaction speed differs from one metal to another.','Because metals have <b>different properties</b>.']])],
+ ['Key 5: What Happens If…?',c=>flips(c,'What happens if…?','Answer = what you SEE + what is FORMED',[
+  ['You put an <b>iron nail</b> or an <b>aluminum strip</b> in the acid','It <b>reacts</b>, <b>gas bubbles</b> appear and a new substance is formed.'],
+  ['You put aluminum or iron in <b>water</b>','<b>No change</b> happens.'],
+  ['You <b>evaporate</b> the solution after the reaction','Water evaporates and a <b>white solid</b> remains.'],
+  ['You put the <b>white solid</b> back in the acid','It does <b>not react</b>: no bubbles.'],
+  ['You clean an aluminum pot with a <b>strong acid</b>','The aluminum <b>reacts</b> and the pot is <b>damaged</b>.'],
+  ['You evaporate <b>salt water</b>','Water evaporates and the <b>same salt</b> remains.']])],
+ ['Key 6: Don’t Fall in the Trap!',c=>flips(c,'Right or wrong? ⚠️','Decide, then flip to see the truth',[
+  ['“Aluminum and iron dissolve in dilute hydrochloric acid.”','<b>✔ Right!</b> Here “dissolve” means <b>react</b>.'],
+  ['“We can get the aluminum back by evaporation, like salt.”','<b>✘ Wrong.</b> A <b>new</b> white substance remains.'],
+  ['“Dilute hydrochloric acid does not react with active metals.”','<b>✘ Wrong.</b> It <b>does</b> react with them.'],
+  ['“No gas is produced when metals react with acids.”','<b>✘ Wrong.</b> Gas <b>bubbles</b> are produced.'],
+  ['“The white solid is like the metal in all its properties.”','<b>✘ Wrong.</b> Its properties are <b>different</b>.'],
+  ['“All metals react with dilute hydrochloric acid.”','<b>✘ Wrong.</b> <b>Some</b> metals do. Gold does not.']].map(x=>[x[0],x[1],'🤔 Right or wrong?','The truth']))],
+ ['Key 7: Compare & Practical',c=>{
+  add(c,'<div class="abs say" style="left:200px;top:115px;width:1270px;padding:10px;font-size:36px">Compare like a champion 🏆<small>Tap each box</small></div>');
+  const t=(x,y,w,head,rows)=>add(c,`<div class="abs panel" style="left:${x}px;top:${y}px;width:${w}px;padding:8px"><table style="font-size:28px"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr><td class="h">${r[0]}</td><td class="q" data-v="${r[1]}">❓</td><td class="q" data-v="${r[2]}">❓</td></tr>`).join('')}</table></div>`);
+  t(50,250,780,['','Al in water','Al in acid'],[['Reaction','No','Yes'],['Gas bubbles','No','Yes'],['New substance','No','Yes']]);
+  t(850,250,772,['','Aluminum','White solid'],[['Look','Shiny','Non-shiny'],['With acid','Bubbles','No bubbles'],['Substance','Metal','New substance']]);
+  $$('.q',c).forEach(q=>q.onclick=()=>{q.textContent=q.dataset.v;q.classList.remove('q');q.classList.add('pop');pop();});
+  const b=add(c,'<button class="abs flip" style="left:60px;top:630px;width:1552px;height:200px"></button>');let o=false;
+  const show=()=>{b.innerHTML='<div>'+(o?'Add a piece of <b>aluminum or iron</b> to each: the <b>acid gives gas bubbles</b>, the salt solution does not.<br>(Or blue litmus paper: it turns <b>red</b> in the acid only.)':'How do you practically distinguish between <b>table salt solution</b> and <b>acid solution</b>?')+'</div>';b.classList.toggle('open',o);};show();b.onclick=()=>{o=!o;show();pop();};}]];
+
+/* ---------- EXTRA ACTIVITIES ---------- */
+const chip=(n,l,w=190)=>`<div style="text-align:center">${img(n,`width:${w}px;height:${w*.85}px;object-fit:contain`)}<div style="font-size:30px;font-weight:700">${l}</div></div>`;
+function idea(c,title,rows){add(c,`<div class="abs say" style="left:200px;top:115px;width:1270px;padding:12px;font-size:38px">${title}<small>Tap ❓ to finish each picture</small></div>`);
+ rows.forEach((x,i)=>{const p=add(c,`<div class="abs panel" style="left:70px;top:${255+i*300}px;width:1532px;height:272px;display:flex;align-items:center;justify-content:space-around;padding:0 20px">${chip(x[0],x[1])}<div style="font-size:70px;font-weight:700;color:var(--purple)">+</div>${chip(x[2],x[3])}<div style="font-size:70px;font-weight:700;color:var(--purple)">➜</div><button class="choice" style="width:600px;height:220px;text-align:center;font-size:80px">❓</button></div>`);
+  const b=$('button',p);b.onclick=()=>{if(b.classList.contains('right'))return;b.classList.add('right','pop');b.style.fontSize='34px';b.innerHTML=x[4];yes();};});}
+const idea1=c=>idea(c,'The Big Idea 💡',[['aluminum_piece','Metal','water_bottle','Water','😴 No change<br>No bubbles<br>The metal stays the same'],['aluminum_piece','Metal','dilute_hcl_bottle','Dilute acid','🫧 Gas bubbles<br>The metal reacts<br>A new substance is formed']]);
+const idea2=c=>idea(c,'After heating: what comes back? 🔥',[['salt','Salt','water_bottle','Water','Evaporate ➜ the <b>SAME salt</b> comes back ✔<br>(it only dissolved)'],['aluminum_piece','Aluminum','dilute_hcl_bottle','Dilute acid','Evaporate ➜ a <b>WHITE powder</b> ✘ not aluminum<br>(it reacted)']]);
+function bubbleGame(c){add(c,'<div id="say" class="abs say" style="left:200px;top:115px;width:1270px;padding:12px;font-size:38px">Will it bubble? 🫧<small>Predict first!</small></div>');
+ const Q=[['aluminum_piece','Aluminum','water_bottle','Water',0],['steel_wool','Iron','dilute_hcl_bottle','Dilute acid',1],['gold_ring','Gold','dilute_hcl_bottle','Dilute acid',0],['aluminum_piece','Aluminum','dilute_hcl_bottle','Dilute acid',1],['iron_nail','Iron nail','water_bottle','Water',0],['white_powder','White powder','dilute_hcl_bottle','Dilute acid',0]];
+ let n=0,score=0;
+ const p=add(c,'<div class="abs panel" style="left:110px;top:250px;width:1452px;height:580px"></div>');
+ function show(){p.innerHTML='';if(n==Q.length){yes();add(p,`<div class="pop" style="text-align:center;padding-top:110px;font-size:80px;font-weight:700">⭐ ${score} / ${Q.length}<br><button class="btn" style="margin-top:50px">Play again</button></div>`);$('button',p).onclick=()=>{n=0;score=0;show()};say('Great job! 👏');return;}
+  const q=Q[n];say(`${q[1]} + ${q[3]}: will it bubble?<small>${n+1} of ${Q.length}</small>`);
+  add(p,`<div class="abs" style="left:80px;top:60px">${chip(q[0],q[1],260)}</div><div class="abs" style="left:1100px;top:60px">${chip(q[2],q[3],260)}</div>`);
+  const cup=add(p,`<div class="abs" style="left:556px;top:40px;width:330px;height:370px;border:8px solid #9fc4e8;border-top:0;border-radius:10px 10px 60px 60px;overflow:hidden;background:#fff"><div style="position:absolute;left:0;right:0;bottom:0;height:270px;background:#9bdcff99"></div>${img(q[0],'position:absolute;left:85px;bottom:14px;width:145px;height:130px;object-fit:contain')}</div>`);
+  ['🫧 Bubbles!','😴 No change'].forEach((t,i)=>{const b=add(p,`<button class="abs btn ${i?'blue':'pink'}" style="left:${350+i*420}px;top:450px;width:340px">${t}</button>`);
+   b.onclick=()=>{$$('button',p).forEach(x=>x.disabled=true);const right=(i==0)==!!q[4];if(q[4])every(()=>{if(!cup.isConnected)return;for(let k=0;k<2;k++){const d=12+Math.random()*24,u=add(cup,`<i class="bub" style="width:${d}px;height:${d}px;left:${80+Math.random()*150}px;bottom:${50+Math.random()*80}px;--dx:${Math.random()*40-20}px;animation-duration:1.5s"></i>`);later(()=>u.remove(),1500);}},160);
+    later(()=>{right?(score++,yes()):no();say((right?'✔ Yes! ':'✘ Not quite! ')+(q[4]?'The metal <b>reacts</b>: gas bubbles.':'<b>No reaction</b>: no bubbles.'));const nx=add(p,'<button class="abs btn gold" style="left:1190px;top:450px">Next ➜</button>');nx.onclick=()=>{clearAll();n++;show()};},900);};});}
+ show();}
+function orderGame(c){add(c,'<div id="say" class="abs say" style="left:200px;top:115px;width:1270px;padding:12px;font-size:38px">Be the scientist 🧑‍🔬<small>Tap the steps in the correct order</small></div>');
+ const S=[['🧪','Put aluminum in dilute acid until it all reacts'],['💧','Move the solution to the dish with a pipette'],['🔥','Heat it gently'],['✋','Stop when a little solution is left'],['⚪','A white powder remains'],['🫧','Add acid to the powder: no bubbles']];
+ let n=0;[3,0,4,2,5,1].forEach((k,i)=>{const b=add(c,`<button class="abs flip" style="left:${60+(i%3)*527}px;top:${255+Math.floor(i/3)*300}px;width:498px;height:265px"><div style="font-size:76px">${S[k][0]}</div><div>${S[k][1]}</div></button>`);
+  b.onclick=()=>{if(b.classList.contains('open'))return;if(k!=n){no();b.classList.remove('wig');void b.offsetWidth;b.classList.add('wig');return;}n++;b.classList.add('open');tone(600+n*120,.2);add(b,`<div class="abs" style="left:14px;top:12px;width:66px;height:66px;border-radius:50%;background:var(--green);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center">${n}</div>`);if(n==6){yes();say('Perfect order! 🏆 You did the experiment like a scientist!');}};});}
+
 const LESSONS={
- l1:{next:['Lesson 10.2 ▶','l2'],screens:[['The Crazy Scientist',sLab],['The Spoon Mystery',sClip],['Find the Metals',sDetect],['The Water Test',c=>experiment(c,false)],['Flashback: Chapter 9',sShelf],['Safety First',sSafety],['The Acid Test',c=>experiment(c,true)],['Apply: Lesson 10.1',c=>quiz(c,APPLY1)]]},
- l2:{screens:[['Is the Scientist Right?',sRight],['Look Inside',sInside],['The Evaporation Test',sEvap],['Before and After',sProps],['Mystery Solved!',sReveal],['Apply: Lesson 10.2',c=>quiz(c,APPLY2)]]},
+ l1:{next:['Lesson 10.2 ▶','l2'],screens:[['The Crazy Scientist',sLab],['The Spoon Mystery',sClip],['Find the Metals',sDetect],['The Water Test',c=>experiment(c,false)],['Flashback: Chapter 9',sShelf],['Safety First',sSafety],['The Acid Test',c=>experiment(c,true)],['The Big Idea',idea1],['Will It Bubble?',bubbleGame],['Apply: Lesson 10.1',c=>quiz(c,APPLY1)]]},
+ l2:{screens:[['Is the Scientist Right?',sRight],['Look Inside',sInside],['The Evaporation Test',sEvap],['Before and After',sProps],['Mystery Solved!',sReveal],['Salt or Aluminum?',idea2],['Put It in Order',orderGame],['Apply: Lesson 10.2',c=>quiz(c,APPLY2)]]},
+ key:{screens:KEY},
  en:{screens:[['Enrichment: Gold',eGold],['Enrichment: Bubbles',eGas],['Enrichment: Factories',eFac],['Enrichment: Recycling',eRec],['Enrichment: Blue Mystery',eBlue]]},
  ge:{screens:[['General Exercise',c=>quiz(c,GENERAL)]]}};
 home();
